@@ -1,4 +1,4 @@
-// Guarda a sacolinha como uma lista de identificadores para usar sempre os dados atuais do catálogo.
+// Mantém a sacolinha entre visitas sem guardar cópias antigas dos produtos.
 const STORAGE_KEY = "mini-tramas-sacolinha";
 const productGrid = document.querySelector("#products");
 const bagItems = document.querySelector("#bag-items");
@@ -9,127 +9,113 @@ const filterButtons = document.querySelectorAll(".filter");
 let products = [];
 let bag = [];
 
-// Constrói elementos com texto seguro, sem inserir conteúdo do catálogo como HTML.
-function createElement(tagName, className, text) {
-  const element = document.createElement(tagName);
+// Cria elementos com texto seguro, sem interpolar conteúdo do catálogo em HTML.
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
   if (className) element.className = className;
   if (text) element.textContent = text;
   return element;
 }
 
-// Carrega os produtos, recupera a sacolinha e apresenta uma mensagem amigável em caso de falha.
+// Carrega os dados do catálogo e recupera a sacolinha salva.
 async function loadProducts() {
   try {
     const response = await fetch("./produtos.json");
-    if (!response.ok) {
-      throw new Error(`O catálogo respondeu com o status ${response.status}.`);
-    }
+    if (!response.ok) throw new Error(`Falha HTTP ${response.status}`);
 
     const catalog = await response.json();
-    if (!Array.isArray(catalog)) {
-      throw new Error("O catálogo não está no formato esperado.");
-    }
+    if (!Array.isArray(catalog)) throw new Error("Formato de catálogo inválido");
 
     products = catalog.filter((product) => product && product.id != null && product.nome);
     restoreBag();
     renderProducts(products);
     renderBag();
   } catch (error) {
-    console.error("Não foi possível carregar o catálogo:", error);
-    showCatalogMessage("Não conseguimos carregar os amigurumis agora. Confira sua conexão e tente novamente.");
+    console.error("Não foi possível carregar produtos.json:", error);
+    productGrid.replaceChildren(
+      makeElement("p", "catalog-message", "Não foi possível carregar os amigurumis. Tente novamente.")
+    );
   }
 }
 
-// Exibe avisos e estados vazios dentro da própria vitrine.
-function showCatalogMessage(message) {
-  productGrid.replaceChildren();
-  const messageBox = createElement("div", "col-12");
-  messageBox.append(createElement("p", "catalog-message", message));
-  productGrid.append(messageBox);
-}
-
-// Mostra apenas os produtos que correspondem ao filtro escolhido.
+// Desenha os cards usando exclusivamente as imagens definidas no catálogo.
 function renderProducts(items) {
   productGrid.replaceChildren();
 
   if (items.length === 0) {
-    showCatalogMessage("Não encontramos produtos para este filtro.");
+    productGrid.append(makeElement("p", "catalog-message", "Nenhum amigurumi encontrado."));
     return;
   }
 
   items.forEach((product) => {
-    const column = createElement("div", "col-12 col-sm-6 col-lg-3");
-    const card = createElement("article", "product-card h-100");
-    const imageButton = createElement("button", "product-image-button");
-    const image = createElement("img");
+    const card = makeElement("article", "product-card");
+    const imageButton = makeElement("button", "product-image-button");
+    const image = makeElement("img");
+    imageButton.type = "button";
+    imageButton.setAttribute("aria-label", `Ver ${product.nome}`);
     image.src = product.imagem;
     image.alt = product.nome;
-    imageButton.type = "button";
-    imageButton.setAttribute("aria-label", `Ver detalhes de ${product.nome}`);
     imageButton.append(image);
-    imageButton.addEventListener("click", () => openModal(product));
+    imageButton.addEventListener("click", () => openProductModal(product));
 
-    const info = createElement("div", "product-info");
+    const info = makeElement("div", "product-info");
     const nameGroup = document.createElement("div");
     nameGroup.append(
-      createElement("p", "product-category", formatLabel(product.categoria)),
-      createElement("h3", "", product.nome)
+      makeElement("p", "product-category", categoryLabel(product.categoria)),
+      makeElement("h3", "", product.nome)
     );
-    info.append(nameGroup, createElement("span", "availability", availabilityLabel(product)));
+    info.append(nameGroup, makeElement("span", "availability", availabilityLabel(product)));
 
-    const addButton = createElement("button", "add-button", "Adicionar");
+    const addButton = makeElement("button", "add-button", "Adicionar");
     addButton.type = "button";
     addButton.addEventListener("click", () => addToBag(product));
 
     card.append(imageButton, info, addButton);
-    column.append(card);
-    productGrid.append(column);
+    productGrid.append(card);
   });
 }
 
-// Traduz os valores internos do catálogo para rótulos legíveis.
-function formatLabel(value = "") {
-  return value.replaceAll("-", " ").replaceAll("_", " ");
+// Apresenta os valores internos do catálogo com os rótulos da loja.
+function categoryLabel(category = "") {
+  if (category === "colecionaveis") return "Colecionáveis";
+  if (category === "chaveiros") return "Chaveiros";
+  return category.replaceAll("-", " ");
 }
 
 function availabilityLabel(product) {
   return product.disponibilidade === "pronta-entrega" ? "Pronta entrega" : "Sob encomenda";
 }
 
-// Preenche e abre o modal do Bootstrap; a observação, quando existir, fica sempre por último.
-function openModal(product) {
+// Abre os detalhes; a observação aparece apenas no fim e somente quando preenchida.
+function openProductModal(product) {
   const modalContent = document.querySelector("#product-modal-content");
-  const row = createElement("div", "row g-0");
-  const imageColumn = createElement("div", "col-md-6");
-  const image = createElement("img", "modal-product-image");
+  const row = makeElement("div", "row g-0");
+  const imageColumn = makeElement("div", "col-md-6");
+  const image = makeElement("img", "modal-product-image");
   image.src = product.imagem;
   image.alt = product.nome;
   imageColumn.append(image);
 
-  const details = createElement("div", "col-md-6 modal-details");
-  const title = createElement("h2", "", product.nome);
+  const details = makeElement("div", "col-md-6 modal-details");
+  const title = makeElement("h2", "", product.nome);
   title.id = "productModalTitle";
   details.append(
-    createElement("p", "eyebrow", formatLabel(product.categoria)),
+    makeElement("p", "product-category", categoryLabel(product.categoria)),
     title,
-    createElement("p", "availability", availabilityLabel(product)),
-    createElement("p", "", product.descricao || "")
+    makeElement("p", "availability", availabilityLabel(product))
   );
 
-  if (product.material) {
-    details.append(createDetailLine("Material", product.material));
-  }
-  if (product.cuidados) {
-    details.append(createDetailLine("Cuidados", product.cuidados));
-  }
+  if (product.descricao) details.append(makeElement("p", "", product.descricao));
+  if (product.material) details.append(makeDetail("Material", product.material));
+  if (product.cuidados) details.append(makeDetail("Cuidados", product.cuidados));
 
-  const addButton = createElement("button", "add-button", "Adicionar à sacolinha");
+  const addButton = makeElement("button", "add-button", "Adicionar à sacolinha");
   addButton.type = "button";
   addButton.addEventListener("click", () => addToBag(product));
   details.append(addButton);
 
   if (product.observacao) {
-    details.append(createElement("p", "origin", product.observacao));
+    details.append(makeElement("p", "origin", product.observacao));
   }
 
   row.append(imageColumn, details);
@@ -140,47 +126,47 @@ function openModal(product) {
   }
 }
 
-// Cria uma linha de detalhe do produto para o modal.
-function createDetailLine(label, value) {
+// Monta um campo de detalhe preservando o texto do arquivo JSON.
+function makeDetail(label, value) {
   const line = document.createElement("p");
-  const strong = createElement("strong", "", `${label}: `);
+  const strong = makeElement("strong", "", `${label}: `);
   line.append(strong, document.createTextNode(value));
   return line;
 }
 
-// Adiciona uma unidade à sacolinha e atualiza a tela e o armazenamento local.
+// Adiciona e persiste uma unidade do produto selecionado.
 function addToBag(product) {
   bag.push(product);
   renderBag();
   persistBag();
 }
 
-// Remove somente a unidade escolhida, mesmo quando há itens repetidos.
+// Remove a unidade escolhida e salva a sacolinha atualizada.
 function removeFromBag(index) {
   bag.splice(index, 1);
   renderBag();
   persistBag();
 }
 
-// Desenha o conteúdo da sacolinha e mantém contador e resumo sincronizados.
+// Atualiza os itens, o contador do header e o total da sacolinha.
 function renderBag() {
   bagItems.replaceChildren();
 
   bag.forEach((product, index) => {
-    const item = createElement("article", "bag-item");
-    const image = createElement("img");
+    const item = makeElement("article", "bag-item");
+    const image = makeElement("img");
     image.src = product.imagem;
     image.alt = "";
 
     const details = document.createElement("div");
     details.append(
-      createElement("h3", "", product.nome),
-      createElement("span", "", availabilityLabel(product))
+      makeElement("h3", "", product.nome),
+      makeElement("span", "", availabilityLabel(product))
     );
 
-    const removeButton = createElement("button", "bag-remove", "×");
+    const removeButton = makeElement("button", "bag-remove", "×");
     removeButton.type = "button";
-    removeButton.setAttribute("aria-label", `Remover ${product.nome} da sacolinha`);
+    removeButton.setAttribute("aria-label", `Remover ${product.nome}`);
     removeButton.addEventListener("click", () => removeFromBag(index));
     item.append(image, details, removeButton);
     bagItems.append(item);
@@ -190,60 +176,51 @@ function renderBag() {
   bagTotal.textContent = `${bag.length} ${bag.length === 1 ? "item" : "itens"}`;
 }
 
-// Salva somente os identificadores; uma falha de armazenamento não impede o uso da página.
+// Grava somente os IDs para restaurar os dados atuais do catálogo depois.
 function persistBag() {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bag.map((product) => product.id)));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(bag.map((product) => product.id)));
   } catch (error) {
-    console.warn("Não foi possível salvar a sacolinha neste dispositivo:", error);
+    console.warn("Não foi possível salvar a sacolinha:", error);
   }
 }
 
-// Recupera os itens salvos e ignora identificadores que já não existem no catálogo.
+// Reconstrói a sacolinha com os produtos que ainda existem no catálogo.
 function restoreBag() {
   try {
-    const savedIds = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
-    if (!Array.isArray(savedIds)) {
-      throw new Error("O conteúdo salvo não é uma lista de produtos.");
-    }
+    const savedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(savedIds)) throw new Error("Formato de sacolinha inválido");
 
     bag = savedIds
       .map((id) => products.find((product) => product.id === id))
       .filter(Boolean);
   } catch (error) {
-    console.warn("Não foi possível recuperar a sacolinha salva:", error);
+    console.warn("Não foi possível recuperar a sacolinha:", error);
     bag = [];
   }
 }
 
-// Aplica filtros de categoria ou disponibilidade usando os valores do catálogo.
+// Filtra a vitrine por disponibilidade ou categoria.
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelector(".filter.active")?.classList.remove("active");
     button.classList.add("active");
 
-    const value = button.dataset.filter;
-    const [explicitType, explicitValue] = value.includes(":") ? value.split(":", 2) : [];
-    const filterValue = explicitValue || value;
-    const filterType = button.dataset.filterType || explicitType;
-
-    const filteredProducts = value === "todos"
+    const filter = button.dataset.filter;
+    const filtered = filter === "todos"
       ? products
-      : products.filter((product) => {
-          if (filterType === "categoria") return product.categoria === filterValue;
-          if (filterType === "disponibilidade") return product.disponibilidade === filterValue;
-          return product.categoria === filterValue || product.disponibilidade === filterValue;
-        });
-
-    renderProducts(filteredProducts);
+      : products.filter((product) =>
+          product.disponibilidade === filter || product.categoria === filter
+        );
+    renderProducts(filtered);
   });
 });
 
-// Registra o service worker quando o navegador oferece suporte a PWA.
+// Ativa o modo offline apenas nos navegadores que oferecem service worker.
 if (navigator.serviceWorker) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js").catch((error) => {
-      console.warn("Não foi possível ativar o modo offline:", error);
+      console.warn("Não foi possível registrar o service worker:", error);
     });
   });
 }
