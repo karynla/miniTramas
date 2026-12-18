@@ -1,20 +1,10 @@
 const productGrid = document.querySelector("#products");
-const template = document.querySelector("#product-card-template");
-const modal = document.querySelector("#product-modal");
-const modalContent = modal.querySelector(".modal-content");
-const bagPanel = document.querySelector("#bag-panel");
-const overlay = document.querySelector(".overlay");
-const bagItems = bagPanel.querySelector(".bag-items");
-const bagCount = document.querySelector(".bag-count");
-const bagTotal = bagPanel.querySelector(".bag-total strong");
+const bagItems = document.querySelector("#bag-items");
+const bagCount = document.querySelector("#bag-count");
+const bagTotal = document.querySelector("#bag-total");
 
 let products = [];
 let bag = [];
-
-const money = (value) => value.toLocaleString("pt-BR", {
-  style: "currency",
-  currency: "BRL"
-});
 
 async function loadProducts() {
   try {
@@ -23,7 +13,7 @@ async function loadProducts() {
     products = await response.json();
     renderProducts(products);
   } catch (error) {
-    productGrid.innerHTML = `<p>${error.message}</p>`;
+    productGrid.innerHTML = `<div class="col-12"><p>${error.message}</p></div>`;
   }
 }
 
@@ -31,41 +21,63 @@ function renderProducts(items) {
   productGrid.replaceChildren();
 
   items.forEach((product) => {
-    const card = template.content.cloneNode(true);
-    const image = card.querySelector(".product-image-button img");
-    image.src = product.imagem;
-    image.alt = product.nome;
-    card.querySelector(".product-category").textContent = product.categoria;
-    card.querySelector("h3").textContent = product.nome;
-    card.querySelector(".product-price").textContent = money(product.preco);
+    const column = document.createElement("div");
+    column.className = "col-6 col-md-4 col-lg-3";
+    column.innerHTML = `
+      <article class="product-card h-100">
+        <button class="product-image-button" type="button" aria-label="Ver detalhes de ${product.nome}">
+          <img src="${product.imagem}" alt="${product.nome}" />
+        </button>
+        <div class="product-info">
+          <div>
+            <p class="product-category">${product.categoria}</p>
+            <h3>${product.nome}</h3>
+          </div>
+          <span class="availability">${availabilityLabel(product)}</span>
+        </div>
+        <button class="add-button" type="button">Adicionar</button>
+      </article>
+    `;
 
-    card.querySelector(".product-image-button").addEventListener("click", () => openModal(product));
-    card.querySelector(".add-button").addEventListener("click", () => addToBag(product));
-    productGrid.append(card);
+    column.querySelector(".product-image-button").addEventListener("click", () => openModal(product));
+    column.querySelector(".add-button").addEventListener("click", () => addToBag(product));
+    productGrid.append(column);
   });
 }
 
+function availabilityLabel(product) {
+  return product.disponibilidade === "pronta-entrega" ? "Pronta entrega" : "Sob encomenda";
+}
+
 function openModal(product) {
+  const modalContent = document.querySelector("#product-modal-content");
   modalContent.innerHTML = `
-    <img src="${product.imagem}" alt="${product.nome}">
-    <div class="modal-details">
-      <p class="eyebrow">${product.categoria}</p>
-      <h2>${product.nome}</h2>
-      <strong>${money(product.preco)}</strong>
-      <p>${product.descricao}</p>
-      ${product.observacao ? `<p class="origin">${product.observacao}</p>` : ""}
-      <button class="add-button" type="button">Adicionar à sacolinha</button>
+    <div class="row g-0">
+      <div class="col-md-6">
+        <img class="modal-product-image" src="${product.imagem}" alt="${product.nome}" />
+      </div>
+      <div class="col-md-6 modal-details">
+        <p class="eyebrow">${product.categoria}</p>
+        <h2 id="productModalTitle">${product.nome}</h2>
+        <p class="availability">${availabilityLabel(product)}</p>
+        <p>${product.descricao}</p>
+        ${product.material ? `<p><strong>Material:</strong> ${product.material}</p>` : ""}
+        ${product.cuidados ? `<p><strong>Cuidados:</strong> ${product.cuidados}</p>` : ""}
+        ${product.observacao ? `<p class="origin">${product.observacao}</p>` : ""}
+        <button class="add-button" type="button">Adicionar à sacolinha</button>
+      </div>
     </div>
   `;
   modalContent.querySelector(".add-button").addEventListener("click", () => addToBag(product));
-  modal.showModal();
+
+  if (window.bootstrap) {
+    bootstrap.Modal.getOrCreateInstance(document.querySelector("#productModal")).show();
+  }
 }
 
 function addToBag(product) {
   bag.push(product);
   renderBag();
-  bagCount.hidden = false;
-  bagCount.textContent = bag.length;
 }
 
 function removeFromBag(index) {
@@ -80,30 +92,19 @@ function renderBag() {
     const item = document.createElement("article");
     item.className = "bag-item";
     item.innerHTML = `
-      <img src="${product.imagem}" alt="">
-      <div><h3>${product.nome}</h3><span>${money(product.preco)}</span></div>
+      <img src="${product.imagem}" alt="" />
+      <div>
+        <h3>${product.nome}</h3>
+        <span>${availabilityLabel(product)}</span>
+      </div>
       <button class="bag-remove" type="button" aria-label="Remover ${product.nome}">×</button>
     `;
     item.querySelector(".bag-remove").addEventListener("click", () => removeFromBag(index));
     bagItems.append(item);
   });
 
-  const total = bag.reduce((sum, product) => sum + product.preco, 0);
-  bagTotal.textContent = money(total);
-  bagCount.hidden = bag.length === 0;
   bagCount.textContent = bag.length;
-}
-
-function openBag() {
-  bagPanel.classList.add("open");
-  bagPanel.setAttribute("aria-hidden", "false");
-  overlay.hidden = false;
-}
-
-function closeBag() {
-  bagPanel.classList.remove("open");
-  bagPanel.setAttribute("aria-hidden", "true");
-  overlay.hidden = true;
+  bagTotal.textContent = `${bag.length} ${bag.length === 1 ? "item" : "itens"}`;
 }
 
 document.querySelectorAll(".filter").forEach((button) => {
@@ -111,16 +112,14 @@ document.querySelectorAll(".filter").forEach((button) => {
     document.querySelector(".filter.active")?.classList.remove("active");
     button.classList.add("active");
     const filter = button.dataset.filter;
-    renderProducts(filter === "todos" ? products : products.filter((product) => product.tipo === filter));
+    renderProducts(
+      filter === "todos"
+        ? products
+        : products.filter((product) =>
+            product.disponibilidade === filter || product.categoria === filter
+          )
+    );
   });
-});
-
-document.querySelector(".bag-button").addEventListener("click", openBag);
-document.querySelector(".bag-close").addEventListener("click", closeBag);
-overlay.addEventListener("click", closeBag);
-modal.querySelector(".modal-close").addEventListener("click", () => modal.close());
-modal.addEventListener("click", (event) => {
-  if (event.target === modal) modal.close();
 });
 
 if ("serviceWorker" in navigator) {
