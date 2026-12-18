@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "nome": "Logan Coala",
+    "categoria": "Bichinhos",
+    "tipo": "bichos",
+    "preco": 89,
+    "imagem": "./img/logan-coala.svg",
+    "descricao": "Um coala macio e carinhoso, perfeito para decorar ou presentear."
+  },
+  {
+    "id": 2,
+    "nome": "Darwin Tartaruga",
+    "categoria": "Bichinhos",
+    "tipo": "bichos",
+    "preco": 79,
+    "imagem": "./img/darwin-tartaruga.svg",
+    "descricao": "Uma tartaruguinha paciente com casca verde e detalhes bordados.",
+    "observacao": "Este modelo foi inspirado em uma receita de amigurumi adquirida pela criadora."
+  },
+  {
+    "id": 3,
+    "nome": "Harry Lobo",
+    "categoria": "Bichinhos",
+    "tipo": "bichos",
+    "preco": 94,
+    "imagem": "./img/harry-lobo.svg",
+    "descricao": "Harry é um lobinho aventureiro, feito em tons neutros."
+  },
+  {
+    "id": 4,
+    "nome": "Oliver Urso",
+    "categoria": "Ursos",
+    "tipo": "urso",
+    "preco": 99,
+    "imagem": "./img/oliver-urso.svg",
+    "descricao": "Um ursinho clássico em tom mel, ideal para abraços."
+  },
+  {
+    "id": 5,
+    "nome": "Dino Flora",
+    "categoria": "Dinossauros",
+    "tipo": "dino",
+    "preco": 84,
+    "imagem": "./img/dino-flora.svg",
+    "descricao": "Dino Flora combina uma carinha doce com detalhes lilás.",
+    "observacao": "Produzida a partir de receita de amigurumi, com adaptações exclusivas da Mini Tramas."
+  },
+  {
+    "id": 6,
+    "nome": "Dino Pipoca",
+    "categoria": "Dinossauros",
+    "tipo": "dino",
+    "preco": 84,
+    "imagem": "./img/dino-pipoca.svg",
+    "descricao": "Um dinossauro alegre em verde claro, pronto para brincar."
+  }
+]

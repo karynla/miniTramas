@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2E3B23" />
+    <title>Mini Tramas</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="icon-button menu-button" type="button" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="#inicio" aria-label="Mini Tramas">
+        <span class="brand-mark">M</span>
+        <span>MINI TRAMAS</span>
+      </a>
+      <button class="icon-button bag-button" type="button" aria-label="Abrir sacolinha">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16l-1.2 13H5.2L4 7Zm4 0a4 4 0 0 1 8 0" />
+        </svg>
+        <span class="bag-count" hidden>0</span>
+      </button>
+    </header>
+
+    <main id="inicio">
+      <section class="hero" aria-label="Novidades Mini Tramas">
+        <div class="hero-text">
+          <p class="eyebrow">feitos à mão com carinho</p>
+          <h1>Mini amigos<br />para grandes histórias</h1>
+        </div>
+        <div class="hero-characters" aria-hidden="true">
+          <img src="./img/logan-coala.svg" alt="" />
+          <img src="./img/darwin-tartaruga.svg" alt="" />
+          <img src="./img/harry-lobo.svg" alt="" />
+        </div>
+      </section>
+
+      <section class="catalog-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">nossa coleção</p>
+            <h2>Amigurumis</h2>
+          </div>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar produtos">
+          <button class="filter active" type="button" data-filter="todos">Todos</button>
+          <button class="filter" type="button" data-filter="urso">Ursos</button>
+          <button class="filter" type="button" data-filter="bichos">Bichinhos</button>
+          <button class="filter" type="button" data-filter="dino">Dinossauros</button>
+        </div>
+
+        <div class="products" id="products" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <dialog class="product-modal" id="product-modal">
+      <button class="modal-close" type="button" aria-label="Fechar">×</button>
+      <div class="modal-content"></div>
+    </dialog>
+
+    <aside class="bag-panel" id="bag-panel" aria-label="Sacolinha" aria-hidden="true">
+      <div class="bag-header">
+        <h2>Sacolinha</h2>
+        <button class="bag-close" type="button" aria-label="Fechar sacolinha">×</button>
+      </div>
+      <div class="bag-items"></div>
+      <div class="bag-footer">
+        <div class="bag-total"><span>Total</span><strong>R$ 0,00</strong></div>
+        <button class="checkout-button" type="button">Finalizar compra</button>
+      </div>
+    </aside>
+    <div class="overlay" hidden></div>
+
+    <template id="product-card-template">
+      <article class="product-card">
+        <button class="product-image-button" type="button" aria-label="Ver detalhes">
+          <img src="" alt="" />
+        </button>
+        <div class="product-info">
+          <div>
+            <p class="product-category"></p>
+            <h3></h3>
+          </div>
+          <strong class="product-price"></strong>
+        </div>
+        <button class="add-button" type="button">Adicionar</button>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
