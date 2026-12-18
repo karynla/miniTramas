@@ -1,4 +1,4 @@
-const CACHE_NAME = "mini-tramas-v2";
+const CACHE_NAME = "mini-tramas-v3";
 const ASSETS = [
   "./",
   "./index.html",
