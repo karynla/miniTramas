@@ -240,7 +240,7 @@ filterButtons.forEach((button) => {
 });
 
 // Registra o service worker quando o navegador oferece suporte a PWA.
-if ("serviceWorker" in navigator) {
+if (navigator.serviceWorker) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js").catch((error) => {
       console.warn("Não foi possível ativar o modo offline:", error);
