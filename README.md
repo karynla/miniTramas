@@ -1,23 +1,27 @@
-# Mini Tramas 🧶
+# Mini Tramas
 
-Aplicativo móvel de e-commerce desenvolvido de forma prática ("Mão na Massa") utilizando tecnologias web modernas.
+Site em página única (SPA) para a loja de amigurumis feitos à mão **Mini Tramas**.
 
-Sobre o Projeto
+## O que o projeto faz
 
-O Mini Tramas foi criado para demonstrar a construção de uma aplicação mobile completa ao longo de quatro módulos práticos:
+- Exibe o catálogo de amigurumis a partir de um arquivo `produtos.json`.
+- Permite filtrar os itens por categoria.
+- Mostra os detalhes da peça em um modal (com observação de receita no final, quando houver).
+- Possui uma sacolinha de compras salva no navegador (`localStorage`).
 
-Framework Responsivo (Bootstrap): Criação de uma interface adaptável e focada em dispositivos móveis (Mobile-First).
+## Tecnologias
 
-Single-Page Application (SPA): Navegação dinâmica entre a vitrine de produtos e a sacola de compras sem recarregar a página.
+- HTML5, CSS3 e JavaScript
+- Bootstrap 5
+- Fetch API e `localStorage`
+- PWA básico (`manifest.json` e `service-worker.js`)
 
-Consumo de APIs REST (Fetch e Axios): Integração com dados externos para carregar os produtos dinamicamente.
+## Como rodar
 
-Progressive Web App (PWA): Configuração para tornar o app instalável e funcional offline.
+No terminal, dentro da pasta do projeto:
 
-Como Executar
+```bash
+npx serve .
+```
 
-Clone ou baixe os arquivos do projeto na mesma pasta (index.html, app.js, manifest.json, sw.js).
-
-Abra o arquivo index.html em qualquer navegador web ou utilize um servidor local (como o Live Server do VS Code).
-
-Navegue pela loja, adicione produtos à sacola e teste a experiência mobile!
+Abra o link exibido no terminal (ou a porta aberta no Codespaces).
