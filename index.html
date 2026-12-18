@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FAF7F0" />
-    <title>Mini Tramas</title>
+    <title>Mini Tramas — Loja</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,8 +25,7 @@
   <body>
     <nav class="navbar navbar-expand-lg fixed-top mini-navbar" aria-label="Navegação principal">
       <div class="container">
-        <a class="navbar-brand mini-brand" href="#topo">mini tramas</a>
-
+        <a class="navbar-brand mini-brand" href="#topo"><span>mini</span><span>tramas</span></a>
         <button
           class="navbar-toggler"
           type="button"
@@ -38,16 +37,15 @@
         >
           <span class="navbar-toggler-icon"></span>
         </button>
-
         <div class="collapse navbar-collapse" id="mainNavigation">
-          <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+          <ul class="navbar-nav mx-auto">
             <li class="nav-item"><a class="nav-link" href="#catalogo">Amigurumis</a></li>
             <li class="nav-item"><a class="nav-link" href="#bastidores">Bastidores</a></li>
             <li class="nav-item"><a class="nav-link" href="#como-pedir">Como pedir</a></li>
             <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
           </ul>
           <button
-            class="btn pill-button bag-nav-button"
+            class="btn bag-nav-button"
             type="button"
             data-bs-toggle="offcanvas"
             data-bs-target="#bagOffcanvas"
@@ -63,37 +61,50 @@
       <section class="hero-section" id="topo">
         <div class="container hero-layout">
           <div class="hero-copy">
-            <h1 id="hero-title">
-              <span>Pequenos na estante.</span>
-              <span>Gigantes na trama.</span>
+            <p class="hero-kicker">Crochê natural · Feito à mão</p>
+            <h1>
+              <span>Feitos à mão porque</span>
+              <span>a paciência tem limite</span>
+              <span class="hero-highlight">(e a fofura não).</span>
             </h1>
-            <p>Amigurumis de algodão, feitos à mão ponto por ponto.</p>
-            <a class="btn pill-button primary-button" href="#catalogo">Ver amigurumis</a>
+            <p class="hero-description">
+              Amigurumis de algodão que não latem, não pedem ração e só exigem um cantinho na sua estante.
+              Zero drama, 100% trama.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary-button" href="#catalogo">Ver amigurumis</a>
+              <a class="btn secondary-button" href="#como-pedir">Como funciona</a>
+            </div>
           </div>
 
-          <aside class="hero-collection" aria-label="A turma da Mini Tramas">
-            <h2>A TURMA DA MINI TRAMAS</h2>
-            <div class="hero-cards">
-              <figure class="hero-card hero-card-coala">
-                <img src="img/logan-coala.jpg" alt="Logan Coala" />
-                <figcaption>Logan Coala</figcaption>
-              </figure>
-              <figure class="hero-card hero-card-tartaruga">
+          <div class="hero-art">
+            <div class="hero-photo-stage">
+              <figure class="hero-photo hero-photo-darwin">
                 <img src="img/darwin-tartaruga.jpg" alt="Darwin Tartaruga" />
                 <figcaption>Darwin Tartaruga</figcaption>
               </figure>
-              <figure class="hero-card hero-card-lobo">
+              <span class="hero-star" aria-hidden="true">✦</span>
+              <figure class="hero-photo hero-photo-harry">
                 <img src="img/harry-lobo.jpg" alt="Harry Lobo" />
                 <figcaption>Harry Lobo</figcaption>
               </figure>
+              <span class="hero-sticker">100% TRAMA</span>
             </div>
-          </aside>
+            <div class="hero-art-caption">
+              <span>DIRETO DO ATELIÊ</span>
+              <span>CROCHÊ FEITO À MÃO</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="catalog-section section-space" id="catalogo" aria-labelledby="catalog-title">
+      <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
         <div class="container">
-          <h2 id="catalog-title">Escolhe logo antes que eu fique com pena de vender.</h2>
+          <p class="section-index">01&nbsp; / &nbsp;AMIGURUMIS</p>
+          <h2 id="catalog-title">Escolhe logo antes que eu fique com pena de vender</h2>
+          <p class="catalog-intro">
+            Peças em fio de algodão, enchimento antialérgico e muita coragem de ponto pra não perder o fio da meada.
+          </p>
           <div class="filters" role="group" aria-label="Filtrar amigurumis">
             <button class="filter active" type="button" data-filter="todos">Todos</button>
             <button class="filter" type="button" data-filter="pronta-entrega">Pronta entrega</button>
@@ -105,27 +116,107 @@
         </div>
       </section>
 
-      <section class="simple-section" id="bastidores" aria-labelledby="bastidores-title">
-        <div class="container">
-          <h2 id="bastidores-title">Bastidores</h2>
+      <section class="behind-section" id="bastidores" aria-labelledby="behind-title">
+        <div class="container behind-layout">
+          <div class="behind-photo">
+            <img src="img/marcia-alpaca.jpg" alt="Marcia Alpaca" />
+          </div>
+          <div class="behind-copy">
+            <p class="section-index">02&nbsp; / &nbsp;BASTIDORES</p>
+            <h2 id="behind-title">Terapia em forma de bichinho</h2>
+            <p>
+              Cada peça da Mini Tramas nasce ponto por ponto, com fio bom, acabamento firme e o ocasional
+              “onde foi que eu deixei a agulha?”. O catálogo reúne criações autorais e releituras de receitas selecionadas.
+            </p>
+            <div class="craft-tags">
+              <span>Lotes reduzidos</span>
+              <span>Enchimento antialérgico</span>
+              <span>Pronto pra presente</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="simple-section" id="como-pedir" aria-labelledby="como-pedir-title">
+      <section class="how-section" id="como-pedir" aria-labelledby="how-title">
         <div class="container">
-          <h2 id="como-pedir-title">Como pedir</h2>
+          <p class="section-index">03&nbsp; / &nbsp;COMO PEDIR</p>
+          <h2 id="how-title">Como funciona</h2>
+          <div class="steps-grid">
+            <article class="step-card step-yellow">
+              <p class="step-index">01&nbsp; /</p>
+              <h3>Aponte o dedo</h3>
+              <p>Escolha no catálogo quem vai morar com você.</p>
+            </article>
+            <article class="step-card step-peach">
+              <p class="step-index">02&nbsp; /</p>
+              <h3>A gente combina</h3>
+              <p>Vemos cor, disponibilidade e o frete (sem mistério).</p>
+            </article>
+            <article class="step-card step-green">
+              <p class="step-index">03&nbsp; /</p>
+              <h3>Receba a caixa</h3>
+              <p>Sua nova companhia chega pronta pra causar inveja na estante.</p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="simple-section" id="faq" aria-labelledby="faq-title">
-        <div class="container">
-          <h2 id="faq-title">FAQ</h2>
+      <section class="faq-section" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-layout">
+          <div>
+            <p class="section-index">04&nbsp; / &nbsp;FAQ</p>
+            <h2 id="faq-title">Dúvidas rápidas</h2>
+          </div>
+          <div class="accordion faq-accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                  Um sai igualzinho ao outro?
+                </button>
+              </h3>
+              <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Quase. Como é feito à mão e não por um robô, cada peça tem seu charme próprio.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                  Posso pedir em outra cor?
+                </button>
+              </h3>
+              <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                  Pode jogar na máquina de lavar?
+                </button>
+              </h3>
+              <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                  Qual o prazo?
+                </button>
+              </h3>
+              <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"></div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container">mini tramas</div>
+      <div class="container">
+        <p>Mini Tramas — crochê feito à mão, com zero defeitos (só personalidade).</p>
+        <nav aria-label="Links do rodapé">
+          <a href="#topo">Voltar ao topo</a>
+          <a href="#catalogo">Amigurumis</a>
+          <a href="#faq">FAQ</a>
+          <a href="#como-pedir">Falar comigo</a>
+        </nav>
+      </div>
     </footer>
 
     <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true">
@@ -145,7 +236,7 @@
       <div class="offcanvas-body d-flex flex-column">
         <div class="bag-items flex-grow-1" id="bag-items"></div>
         <div class="bag-footer">
-          <strong class="bag-total" id="bag-total">0 itens</strong>
+          <strong id="bag-total">0 itens</strong>
         </div>
       </div>
     </div>
